@@ -1,0 +1,29 @@
+* text=auto
+
+# C++20 sources and headers
+*.hpp text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.cc text eol=lf
+*.inl text eol=lf
+
+# CMake and build configuration
+CMakeLists.txt text eol=lf
+*.cmake text eol=lf
+*.in text eol=lf
+CMakePresets.json text eol=lf
+
+# Qt / QML
+*.qml text eol=lf
+
+# Documentation and config
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Scripts
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -1,0 +1,6 @@
+{
+  "name": "MINDWEAVE",
+  "description": "MINDWEAVE (v0.1.0) - Universal intelligent organisational computing ecosystem foundation (C++20 / CMake / Qt 6).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

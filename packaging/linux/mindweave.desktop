@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MINDWEAVE
+GenericName=Organisational Computing Ecosystem
+Comment=Universal intelligent organisational computing environment
+Exec=mindweave
+Icon=mindweave
+Terminal=false
+Categories=Office;System;
+StartupWMClass=mindweave
