@@ -258,6 +258,15 @@ ValidationReport validate_organisational_model(const OrganisationalModel& model)
                       EntityRef{EntityKind::Capability, key},
                       "AI-suggested capability cannot be marked RequiredConfirmed without human confirmation");
         }
+        // AI-suggested exclusions must remain visibly unconfirmed until an authorised human confirms them.
+        if (cap.origin == InformationOrigin::AiSuggested &&
+            cap.status == CapabilityStatus::ExplicitlyExcluded) {
+            ++report.unconfirmed_capability_count;
+            add_issue(report, ValidationSeverity::Warning, "CAPABILITY_EXCLUSION_UNCONFIRMED",
+                      EntityRef{EntityKind::Capability, key},
+                      "AI-suggested exclusion of '" + cap.key +
+                          "' awaits authorised human confirmation");
+        }
 
         if (cap.status == CapabilityStatus::RequiredUnconfirmed) {
             ++report.unconfirmed_capability_count;

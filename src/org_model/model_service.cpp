@@ -814,6 +814,13 @@ core::VoidResult OrganisationalModelService::submit_ai_proposal(
                 if (cap.status == CapabilityStatus::RequiredConfirmed) {
                     cap.status = CapabilityStatus::RequiredUnconfirmed;
                 }
+                if (const auto existing = m.capabilities.find(cap.id.value);
+                    existing != m.capabilities.end() &&
+                    (existing->second.origin == InformationOrigin::HumanConfirmed ||
+                     existing->second.origin == InformationOrigin::OrganisationDeclared)) {
+                    // Never allow an AI suggestion to silently overwrite human-confirmed decisions.
+                    continue;
+                }
                 cap.metadata.updated_at = core::now_utc();
                 m.capabilities.insert_or_assign(cap.id.value, std::move(cap));
             }
@@ -823,12 +830,23 @@ core::VoidResult OrganisationalModelService::submit_ai_proposal(
                 if (req.confirmation_status == CapabilityStatus::RequiredConfirmed) {
                     req.confirmation_status = CapabilityStatus::RequiredUnconfirmed;
                 }
+                if (const auto existing = m.requirements.find(req.id.value);
+                    existing != m.requirements.end() &&
+                    (existing->second.origin == InformationOrigin::HumanConfirmed ||
+                     existing->second.origin == InformationOrigin::OrganisationDeclared)) {
+                    continue;
+                }
                 req.metadata.updated_at = core::now_utc();
                 m.requirements.insert_or_assign(req.id.value, std::move(req));
             }
             for (auto clar : proposal.clarification_requests) {
                 clar.organisation_id = organisation_id;
                 clar.asked_by_origin = InformationOrigin::AiSuggested;
+                if (const auto existing = m.clarifications.find(clar.id.value);
+                    existing != m.clarifications.end() && existing->second.resolved) {
+                    // Preserve already resolved human answers instead of resetting them on re-submission.
+                    continue;
+                }
                 clar.resolved = false;
                 clar.metadata.updated_at = core::now_utc();
                 m.clarifications.insert_or_assign(clar.id.value, std::move(clar));

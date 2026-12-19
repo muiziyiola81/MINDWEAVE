@@ -140,3 +140,22 @@ add_test(
     COMMAND mindweave_enterprise_integration_tests
 )
 
+add_executable(mindweave_adaptive_discovery_tests
+    ecosystem/adaptive_discovery_test.cpp
+)
+
+target_include_directories(mindweave_adaptive_discovery_tests
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+target_link_libraries(mindweave_adaptive_discovery_tests
+    PRIVATE
+        MINDWEAVE::ecosystem
+        MINDWEAVE::understanding
+)
+
+add_test(
+    NAME mindweave.understanding.adaptive_discovery
+    COMMAND mindweave_adaptive_discovery_tests
+)

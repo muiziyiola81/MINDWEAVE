@@ -54,11 +54,11 @@ src/org_model/
 src/sentinel/                    OpenSSL 3 AES-256-GCM/PBKDF2/zeroization, SHA-256/HMAC, KeyManager, tokens, SentinelService
 src/persistence/                 FileOrganisationalModelStore, native sqlite_store, postgres_store (libpq), sql_repositories
 src/network/                     TLS policy validator, authenticated framing, OpenSSL mTLS tls_transport, AuthenticatedBranchRouter
-src/understanding/               Deterministic OrganisationUnderstandingEngine (6 archetypes + unknown)
+src/understanding/               AdaptiveDiscoveryEngine (onboarding, gap evaluators, conditional clarifications, completeness) + legacy OrganisationUnderstandingEngine
 src/runtime/                     EnvironmentGenerator, AppRegistry (execution), conditional WorkflowEngine
 src/treasury/                    TreasuryEngine (double-entry, statements, reconciliation, transfers)
 src/operations/                  Coordination (conflict resolution), Comms, Documents, AnalyticsEngine
-src/ecosystem/                   Unified EcosystemHost facade & Phase 24 EnterpriseManager (enterprise_ops)
+src/ecosystem/                   Unified EcosystemHost facade (incl. discovery()) & Phase 24 EnterpriseManager (enterprise_ops)
 src/app/
   CMakeLists.txt                 mindweave_core_host headless executable target
   main.cpp                       Headless EcosystemHost startup (--data-dir, --version)
@@ -73,14 +73,14 @@ packaging/
   linux/uninstall.sh             Linux safe-uninstall script (installed to share/mindweave/scripts/)
   windows/mindweave.conf         Default cross-platform host configuration template
 tests/
-  CMakeLists.txt                 CTest registration and 7 test targets
+  CMakeLists.txt                 CTest registration and 8 test targets
   test_runner.hpp                Zero-dependency C++20 unit test harness
   foundation/                    Foundation unit tests (3)
   core/                          Universal Core & ServiceBus unit tests (8 + 2)
   org_model/                     Organisational Model tests incl. 5 demo orgs (9)
-  ecosystem/                     E2E (4), validation/perf (5), & enterprise integration (5)
+  ecosystem/                     E2E (4), validation/perf (5), enterprise integration (5), & adaptive discovery (16)
 docs/
-  ARCHITECTURE_DECISIONS.md      Recorded engineering decisions (ADRs 1–33)
+  ARCHITECTURE_DECISIONS.md      Recorded engineering decisions (ADRs 1–34)
   ROADMAP_STATUS.md              Honest 24-phase status & verification record
 ```
 

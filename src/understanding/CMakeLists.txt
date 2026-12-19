@@ -1,4 +1,5 @@
 add_library(mindweave_understanding STATIC
+    discovery_engine.cpp
     understanding_engine.cpp
 )
 add_library(MINDWEAVE::understanding ALIAS mindweave_understanding)

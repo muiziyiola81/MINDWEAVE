@@ -16,6 +16,7 @@
 #include "mindweave/sentinel/security_primitives.hpp"
 #include "mindweave/sentinel/sentinel_service.hpp"
 #include "mindweave/treasury/treasury_engine.hpp"
+#include "mindweave/understanding/discovery_engine.hpp"
 #include "mindweave/understanding/understanding_engine.hpp"
 
 #include <cstdint>
@@ -69,6 +70,7 @@ public:
     [[nodiscard]] persistence::FileOrganisationalModelStore& model_store() noexcept { return model_store_; }
     [[nodiscard]] org_model::OrganisationalModelService& org_models() noexcept { return org_models_; }
     [[nodiscard]] understanding::OrganisationUnderstandingEngine& understanding() noexcept { return understanding_; }
+    [[nodiscard]] understanding::AdaptiveDiscoveryEngine& discovery() noexcept { return discovery_; }
     [[nodiscard]] runtime::EnvironmentGenerator& environments() noexcept { return environments_; }
     [[nodiscard]] runtime::AppRegistry& apps() noexcept { return apps_; }
     [[nodiscard]] runtime::WorkflowEngine& workflows() noexcept { return workflows_; }
@@ -91,6 +93,7 @@ private:
     persistence::FileOrganisationalModelStore model_store_;
     org_model::OrganisationalModelService org_models_;
     understanding::OrganisationUnderstandingEngine understanding_;
+    understanding::AdaptiveDiscoveryEngine discovery_;
     runtime::EnvironmentGenerator environments_;
     runtime::AppRegistry apps_;
     runtime::WorkflowEngine workflows_;

@@ -60,6 +60,7 @@ g++ "${CXX_FLAGS[@]}" -c src/sentinel/security_primitives.cpp -o "${OUT_DIR}/sen
 g++ "${CXX_FLAGS[@]}" -c src/sentinel/sentinel_service.cpp -o "${OUT_DIR}/sentinel_service.o"
 g++ "${CXX_FLAGS[@]}" -c src/persistence/file_model_store.cpp -o "${OUT_DIR}/persistence_file_model_store.o"
 g++ "${CXX_FLAGS[@]}" -c src/persistence/database.cpp -o "${OUT_DIR}/persistence_database.o"
+g++ "${CXX_FLAGS[@]}" -c src/understanding/discovery_engine.cpp -o "${OUT_DIR}/discovery_engine.o"
 g++ "${CXX_FLAGS[@]}" -c src/understanding/understanding_engine.cpp -o "${OUT_DIR}/understanding_engine.o"
 g++ "${CXX_FLAGS[@]}" -c src/runtime/environment_generator.cpp -o "${OUT_DIR}/runtime_env_gen.o"
 g++ "${CXX_FLAGS[@]}" -c src/runtime/app_registry.cpp -o "${OUT_DIR}/runtime_app_reg.o"
@@ -70,6 +71,7 @@ g++ "${CXX_FLAGS[@]}" -c src/operations/communication_service.cpp -o "${OUT_DIR}
 g++ "${CXX_FLAGS[@]}" -c src/operations/document_store.cpp -o "${OUT_DIR}/ops_docs.o"
 g++ "${CXX_FLAGS[@]}" -c src/operations/analytics_engine.cpp -o "${OUT_DIR}/ops_analytics.o"
 g++ "${CXX_FLAGS[@]}" -c src/network/secure_transport.cpp -o "${OUT_DIR}/network_secure_transport.o"
+g++ "${CXX_FLAGS[@]}" -c src/ecosystem/enterprise_ops.cpp -o "${OUT_DIR}/enterprise_ops.o"
 g++ "${CXX_FLAGS[@]}" -c src/ecosystem/ecosystem_host.cpp -o "${OUT_DIR}/ecosystem_host.o"
 
 ECOSYSTEM_OBJS=(
@@ -79,6 +81,7 @@ ECOSYSTEM_OBJS=(
     "${OUT_DIR}/sentinel_service.o"
     "${OUT_DIR}/persistence_file_model_store.o"
     "${OUT_DIR}/persistence_database.o"
+    "${OUT_DIR}/discovery_engine.o"
     "${OUT_DIR}/understanding_engine.o"
     "${OUT_DIR}/runtime_env_gen.o"
     "${OUT_DIR}/runtime_app_reg.o"
@@ -89,6 +92,7 @@ ECOSYSTEM_OBJS=(
     "${OUT_DIR}/ops_docs.o"
     "${OUT_DIR}/ops_analytics.o"
     "${OUT_DIR}/network_secure_transport.o"
+    "${OUT_DIR}/enterprise_ops.o"
     "${OUT_DIR}/ecosystem_host.o"
 )
 
@@ -98,6 +102,7 @@ g++ "${CXX_FLAGS[@]}" -Itests tests/core/service_bus_test.cpp "${CORE_OBJS[@]}" 
 g++ "${CXX_FLAGS[@]}" -Itests tests/org_model/org_model_test.cpp "${ORG_MODEL_OBJS[@]}" -o "${OUT_DIR}/mindweave_org_model_tests"
 g++ "${CXX_FLAGS[@]}" -Itests tests/ecosystem/ecosystem_e2e_test.cpp "${ECOSYSTEM_OBJS[@]}" -o "${OUT_DIR}/mindweave_ecosystem_e2e_tests"
 g++ "${CXX_FLAGS[@]}" -Itests tests/ecosystem/ecosystem_validation_test.cpp "${ECOSYSTEM_OBJS[@]}" -o "${OUT_DIR}/mindweave_ecosystem_validation_tests"
+g++ "${CXX_FLAGS[@]}" -Itests tests/ecosystem/adaptive_discovery_test.cpp "${ECOSYSTEM_OBJS[@]}" -o "${OUT_DIR}/mindweave_adaptive_discovery_tests"
 g++ "${CXX_FLAGS[@]}" src/app/main.cpp "${ECOSYSTEM_OBJS[@]}" -o "${OUT_DIR}/mindweave-core-host"
 
 echo "=== mindweave_foundation_tests ==="
@@ -112,5 +117,7 @@ echo "=== mindweave_ecosystem_e2e_tests ==="
 "${OUT_DIR}/mindweave_ecosystem_e2e_tests"
 echo "=== mindweave_ecosystem_validation_tests ==="
 "${OUT_DIR}/mindweave_ecosystem_validation_tests"
+echo "=== mindweave_adaptive_discovery_tests ==="
+"${OUT_DIR}/mindweave_adaptive_discovery_tests"
 echo "=== mindweave-core-host ==="
 "${OUT_DIR}/mindweave-core-host" --data-dir "${OUT_DIR}/host_data"

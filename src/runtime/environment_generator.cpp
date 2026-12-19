@@ -68,10 +68,21 @@ core::VoidResult EnvironmentGenerator::plan_environment(
         .required_permission = core::Permission::WorkspaceAccess,
     });
 
+    bool billing_explicitly_excluded = false;
+    bool grants_confirmed = false;
+
     for (const auto& [id, cap] : approved_model.capabilities) {
         (void)id;
         switch (cap.status) {
             case org_model::CapabilityStatus::RequiredConfirmed: {
+                // Defense-in-depth: never activate an AI-suggested capability even if marked confirmed.
+                if (cap.origin == org_model::InformationOrigin::AiSuggested) {
+                    env.pending_review_capabilities.push_back(cap.key);
+                    break;
+                }
+                if (cap.key == "finance.grants") {
+                    grants_confirmed = true;
+                }
                 const auto perm = permission_for_capability(cap.key);
                 WorkspaceModule mod;
                 mod.module_key = cap.key;
@@ -96,7 +107,16 @@ core::VoidResult EnvironmentGenerator::plan_environment(
                 break;
             }
             case org_model::CapabilityStatus::ExplicitlyExcluded:
-                env.excluded_modules.push_back(cap.key);
+                // Only treat as finalized exclusion when declared/confirmed by a human.
+                if (cap.origin == org_model::InformationOrigin::AiSuggested) {
+                    env.unconfirmed_exclusions.push_back(cap.key);
+                    env.pending_review_capabilities.push_back(cap.key);
+                } else {
+                    env.excluded_modules.push_back(cap.key);
+                    if (cap.key.find("billing") != std::string::npos) {
+                        billing_explicitly_excluded = true;
+                    }
+                }
                 break;
             case org_model::CapabilityStatus::RequiredUnconfirmed:
             case org_model::CapabilityStatus::Undetermined:
@@ -106,6 +126,7 @@ core::VoidResult EnvironmentGenerator::plan_environment(
                 env.unimplemented_capabilities.push_back(cap.key);
                 break;
             case org_model::CapabilityStatus::Optional:
+                env.optional_capabilities.push_back(cap.key);
                 break;
         }
     }
@@ -139,22 +160,27 @@ core::VoidResult EnvironmentGenerator::plan_environment(
         }
     }
 
-    if (approved_model.financial_model.has_value() &&
-        approved_model.financial_model->billing_required) {
-        // Ensure billing module isn't silently missing when financial model explicitly requires it.
-        env.navigation_items.push_back(NavigationItem{
-            .route = "/treasury",
-            .label = "Treasury & Billing",
-            .module_key = "treasury.core",
-            .required_permission = core::Permission::FinancialPropose,
-        });
-    } else if (approved_model.financial_model.has_value()) {
-        env.navigation_items.push_back(NavigationItem{
-            .route = "/treasury/budgets",
-            .label = "Budgets & Grants",
-            .module_key = "treasury.budgets",
-            .required_permission = core::Permission::FinancialPropose,
-        });
+    if (approved_model.financial_model.has_value()) {
+        const auto& fm = *approved_model.financial_model;
+        if (fm.billing_required && !billing_explicitly_excluded) {
+            env.navigation_items.push_back(NavigationItem{
+                .route = "/treasury",
+                .label = "Treasury & Billing",
+                .module_key = "treasury.core",
+                .required_permission = core::Permission::FinancialPropose,
+            });
+        } else {
+            // Free / non-billing organisations never get billing/payment modules,
+            // while retaining budgets/grants/accounting when applicable.
+            env.navigation_items.push_back(NavigationItem{
+                .route = "/treasury/budgets",
+                .label = (fm.accepts_grants_or_donations || grants_confirmed)
+                             ? "Budgets, Grants & Accounting"
+                             : "Budgets & Accounting",
+                .module_key = "treasury.budgets",
+                .required_permission = core::Permission::FinancialPropose,
+            });
+        }
     }
 
     env.navigation_items.push_back(NavigationItem{

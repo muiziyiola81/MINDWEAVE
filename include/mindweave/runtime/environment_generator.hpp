@@ -44,6 +44,8 @@ struct GeneratedEnvironment {
     core::Timestamp generated_at{};
     std::vector<WorkspaceModule> enabled_modules;
     std::vector<std::string> excluded_modules;
+    std::vector<std::string> unconfirmed_exclusions;
+    std::vector<std::string> optional_capabilities;
     std::vector<std::string> pending_review_capabilities;
     std::vector<std::string> unimplemented_capabilities;
     std::vector<UnitWorkspace> unit_workspaces;
